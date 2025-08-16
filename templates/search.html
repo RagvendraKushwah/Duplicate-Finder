@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">Search Results for "{{ term }}"</h1>
+{% for row in results %}
+  <p class="bg-white shadow p-2 mb-2 rounded text-sm">{{ row['path'] }}</p>
+{% else %}
+  <p>No matching files found.</p>
+{% endfor %}
+<a href="{{ url_for('index') }}" class="text-blue-500">Back</a>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Local File Indexer</h1>
+
+<form action="{{ url_for('scan') }}" method="post" class="mb-4">
+  <input type="text" name="folder" placeholder="Enter folder path" class="border p-2 w-2/3" required>
+  <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Scan</button>
+</form>
+
+<div class="space-x-4">
+  <a href="{{ url_for('duplicates') }}" class="bg-red-500 text-white px-4 py-2 rounded">View Duplicates</a>
+</div>
+
+<form action="{{ url_for('search') }}" method="post" class="mt-4">
+  <input type="text" name="term" placeholder="Search term" class="border p-2 w-2/3">
+  <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded">Search</button>
+</form>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">Scanning in Progress</h1>
+
+<div class="bg-white p-4 rounded shadow">
+  <p>Folder: <span id="folder"></span></p>
+  <progress id="progressBar" value="0" max="100" class="w-full h-4"></progress>
+  <p id="statusText" class="mt-2 text-sm text-gray-600"></p>
+
+  <div class="mt-4 flex space-x-4">
+    <button onclick="cancelScan()" class="bg-red-500 text-white px-4 py-2 rounded">Cancel Scan</button>
+    <a href="{{ url_for('index') }}" class="bg-gray-400 text-white px-4 py-2 rounded">Back</a>
+  </div>
+</div>
+
+<script>
+async function fetchProgress() {
+    const res = await fetch("/scan-progress");
+    const data = await res.json();
+
+    document.getElementById("folder").textContent = data.current_folder;
+    if (data.total > 0) {
+        const pct = Math.round((data.processed / data.total) * 100);
+        document.getElementById("progressBar").value = pct;
+        document.getElementById("statusText").textContent =
+            `${data.processed} / ${data.total} files processed (${pct}%)`;
+    } else {
+        document.getElementById("statusText").textContent = "Preparing scan...";
+    }
+
+    if (data.in_progress) {
+        setTimeout(fetchProgress, 1000);
+    } else {
+        document.getElementById("statusText").textContent = "Scan complete!";
+    }
+}
+
+async function cancelScan() {
+    await fetch("/cancel-scan", { method: "POST" });
+}
+
+fetchProgress();
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">Duplicate Files</h1>
+
+  <div class="mt-4 flex space-x-4">
+    <a href="{{ url_for('index') }}" class="bg-gray-400 text-white px-4 py-2 rounded  mb-4 inline-block">Back</a>
+    <a href="{{ url_for('export_duplicates') }}" class="bg-blue-500 text-white px-4 py-2 rounded mb-4 inline-block">Export CSV</a>
+</div>
+{% for dup in duplicates.items %}
+<div class="bg-gray-100 p-4 rounded mb-4">
+  <p><strong>Hash:</strong> {{ dup['sha256'] }}</p>
+  <ul class="ml-4">
+    {% for path, size, mtime in dup['files'] %}
+      <li>{{ path }} — {{ (size / 1024)|round(2) }} KB — {{ mtime|datetimeformat }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+
+<div class="mt-4">
+  {% if duplicates.has_prev %}
+    <a href="{{ url_for('duplicates', page=duplicates.prev_num) }}" class="px-4 py-2 bg-gray-300 rounded">Prev</a>
+  {% endif %}
+  {% if duplicates.has_next %}
+    <a href="{{ url_for('duplicates', page=duplicates.next_num) }}" class="px-4 py-2 bg-gray-300 rounded">Next</a>
+  {% endif %}
+</div>
+{% endblock %}
+
+
